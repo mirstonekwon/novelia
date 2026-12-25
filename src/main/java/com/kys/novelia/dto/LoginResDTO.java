@@ -1,4 +1,3 @@
 package com.kys.novelia.dto;
 
-public class LoginResDTO {
-}
+public record LoginResDTO(String accessToken) {}
