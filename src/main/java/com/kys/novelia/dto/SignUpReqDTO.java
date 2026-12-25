@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Getter
-@NoArgsConstructor
+@NoArgsConstructor //@Setter가 없어도 컨트롤러에서 DTO 생성할때 @Getter만으로도 필드 값을 set 해준다
 public class SignUpReqDTO {
 
     @NotBlank @Email

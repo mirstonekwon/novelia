@@ -1,9 +1,14 @@
 package com.kys.novelia.service;
 
+import com.kys.novelia.dto.LoginReqDTO;
+import com.kys.novelia.dto.LoginResDTO;
 import com.kys.novelia.dto.SignUpReqDTO;
 import com.kys.novelia.repository.UserRepository;
 import com.kys.novelia.user.User;
+import com.kys.novelia.util.JwtUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtUtil jwtUtil;
 
     @Transactional
     public Long signUp(SignUpReqDTO request) {
@@ -21,10 +28,22 @@ public class UserService {
 
         User user = User.builder()
             .email(request.getEmail())
-            .password(request.getPassword())
+            .password(passwordEncoder.encode(request.getPassword()))
             .nickname(request.getNickname())
             .build();
 
         return userRepository.save(user).getId();
+    }
+
+    @Transactional
+    public LoginResDTO login(LoginReqDTO request) {
+        User user = userRepository.findByEmail(request.email())
+            .orElseThrow(() -> new IllegalArgumentException("이메일 또는 비밀번호가 올바르지 않습니다."));
+
+        if(!passwordEncoder.matches(request.password(), user.getPassword())) {
+            throw new IllegalArgumentException("이메일 또는 비밀번호가 올바르지 않습니다.");
+        }
+
+        return new LoginResDTO(jwtUtil.createAccessToken(user.getId()));
     }
 }

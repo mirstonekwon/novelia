@@ -1,4 +1,5 @@
 package com.kys.novelia.dto;
 
-public class LoginReqDTO {
-}
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginReqDTO(@NotBlank String email, @NotBlank String password) {}
