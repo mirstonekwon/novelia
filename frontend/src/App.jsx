@@ -1,7 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom'
-import SignUpPage from './pages/SignUpPage'
-import LoginPage from './pages/LoginPage'
-import MyPage from './pages/MyPage'
+import SignUpPage from './page/SignUpPage'
+import LoginPage from './page/LoginPage'
+import MyPage from './page/MyPage'
 
 function App() {
   return (
