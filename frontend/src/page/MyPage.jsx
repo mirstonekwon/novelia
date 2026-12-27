@@ -6,17 +6,17 @@ function MyPage() {
   const [userId, setUserId] = useState('')
   const navigate = useNavigate()
 
-  // 화면이 처음 뜰 때 한 번 실행
-  useEffect(() => {
+  // userEffect : 화면이 처음 뜰 때 한 번 실행될 작업 등록
+  useEffect(() => { 
     const token = localStorage.getItem('accessToken')
     if (!token) {                       // 토큰이 없으면 로그인 화면으로
       navigate('/login')
       return
     }
 
-    getMe()
-      .then((data) => setUserId(data))
-      .catch(() => {                    // 토큰이 만료됐거나 잘못된 경우
+    getMe() // /api/user/test 로 요청 보내고 id 받아옴
+      .then((data) => setUserId(data)) // 요청 성공 시 반환값을 userId 상태값으로 저장
+      .catch(() => {                    // 요청 실패 시
         localStorage.removeItem('accessToken')
         navigate('/login')
       })
