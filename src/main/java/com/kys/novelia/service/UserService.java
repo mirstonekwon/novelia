@@ -1,7 +1,7 @@
 package com.kys.novelia.service;
 
 import com.kys.novelia.dto.LoginReqDTO;
-import com.kys.novelia.dto.LoginResDTO;
+import com.kys.novelia.dto.TokenResDTO;
 import com.kys.novelia.dto.SignUpReqDTO;
 import com.kys.novelia.repository.UserRepository;
 import com.kys.novelia.user.User;
@@ -21,7 +21,7 @@ public class UserService {
     private final JwtUtil jwtUtil;
 
     @Transactional
-    public Long signUp(SignUpReqDTO request) {
+    public TokenResDTO signUp(SignUpReqDTO request) {
         if(userRepository.existsByEmail(request.getEmail())) {
             throw new IllegalArgumentException("이미 가입된 이메일입니다.");
         }
@@ -32,11 +32,13 @@ public class UserService {
             .nickname(request.getNickname())
             .build();
 
-        return userRepository.save(user).getId();
+        Long userId = userRepository.save(user).getId();
+
+        return new TokenResDTO(jwtUtil.createAccessToken(userId));
     }
 
     @Transactional
-    public LoginResDTO login(LoginReqDTO request) {
+    public TokenResDTO login(LoginReqDTO request) {
         User user = userRepository.findByEmail(request.email())
             .orElseThrow(() -> new IllegalArgumentException("이메일 또는 비밀번호가 올바르지 않습니다."));
 
@@ -44,6 +46,6 @@ public class UserService {
             throw new IllegalArgumentException("이메일 또는 비밀번호가 올바르지 않습니다.");
         }
 
-        return new LoginResDTO(jwtUtil.createAccessToken(user.getId()));
+        return new TokenResDTO(jwtUtil.createAccessToken(user.getId()));
     }
 }

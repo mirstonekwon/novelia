@@ -1,8 +1,8 @@
 package com.kys.novelia.controller;
 
 import com.kys.novelia.dto.LoginReqDTO;
-import com.kys.novelia.dto.LoginResDTO;
 import com.kys.novelia.dto.SignUpReqDTO;
+import com.kys.novelia.dto.TokenResDTO;
 import com.kys.novelia.service.UserService;
 import jakarta.validation.Valid;
 import lombok.Getter;
@@ -21,14 +21,14 @@ public class UserController {
     private final UserService userService;
 
     @PostMapping("/signup")
-    public HttpEntity<Long> signUp(@Valid @RequestBody SignUpReqDTO request) {
-        Long userId = userService.signUp(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(userId); //201
+    public HttpEntity<TokenResDTO> signUp(@Valid @RequestBody SignUpReqDTO request) {
+        TokenResDTO token = userService.signUp(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(token); //201
     }
 
     @PostMapping("/login")
-    public HttpEntity<LoginResDTO> login(@Valid @RequestBody LoginReqDTO request) {
-        LoginResDTO token = userService.login(request);
+    public HttpEntity<TokenResDTO> login(@Valid @RequestBody LoginReqDTO request) {
+        TokenResDTO token = userService.login(request);
         return ResponseEntity.ok(token);
     }
 
