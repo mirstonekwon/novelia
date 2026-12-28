@@ -20,7 +20,7 @@ function MyPage() {
         localStorage.removeItem('accessToken')
         navigate('/login')
       })
-  }, [navigate])
+  }, [navigate]) //useEffect(fn, []) 에서 배열 값 [navigate]이 바뀌면 fn 작업 재실행됨, 값이 바뀔 수 있는 외부 객체/함수는 배열 인자로 넣는것이 관례
 
   const handleLogout = () => {
     localStorage.removeItem('accessToken')   // 토큰 삭제 = 로그아웃
