@@ -1,6 +1,6 @@
 package com.kys.novelia.repository;
 
-import com.kys.novelia.user.User;
+import com.kys.novelia.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
