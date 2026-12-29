@@ -1,4 +1,4 @@
-package com.kys.novelia.user;
+package com.kys.novelia.entity;
 
 import jakarta.persistence.*;
 import lombok.AccessLevel;
