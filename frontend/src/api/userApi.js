@@ -5,7 +5,10 @@ export async function signUp(form) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(form),
   })
-  if (!res.ok) throw new Error('회원가입 실패')
+  if (!res.ok) {
+    const error = await res.json() // 응답의 body까지 전송되기 전까지 throw 예외 실행 대기
+    throw new Error(error.message)
+  }
   return res.json()
 }
 
@@ -16,8 +19,11 @@ export async function login(form) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(form),
   })
-  if (!res.ok) throw new Error('로그인 실패')
-  return res.json()
+  if (!res.ok) {
+    const error = await res.json()
+    throw new Error(res.message)
+  }
+    return res.json()
 }
 
 // 내 정보: 저장해 둔 토큰을 헤더에 붙여서 요청
@@ -26,6 +32,10 @@ export async function getMe() {
   const res = await fetch('/api/users/test', {
     headers: { Authorization: `Bearer ${token}` },
   })
-  if (!res.ok) throw new Error('인증 실패')
+  if (!res.ok) {
+    const error = new Error('인증 실패')
+    error.status = res.status
+    throw error
+  }
   return res.text()
 }
