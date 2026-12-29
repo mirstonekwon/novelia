@@ -25,6 +25,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class) // DB 제약 조건 위반(@Column(unique = true) 제약 등)
     public ResponseEntity<ErrorResDTO> handleDataIntegrityException(DataIntegrityViolationException e) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResDTO("이미 사용 중인 이메일 입니다."));
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResDTO("이미 가입된 이메일 입니다."));
     }
 }
