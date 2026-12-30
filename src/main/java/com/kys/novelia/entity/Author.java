@@ -16,16 +16,16 @@ public class Author {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true)
+    private String penName;
+
     @OneToOne(fetch = FetchType.LAZY) // optional = false : 참조 대상(User)가 반드시 존재해야 한다(nullable = false 와 비슷한 효과이므로 생략)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
 
-    @Column(nullable = false, unique = true)
-    private String penName;
-
     @Builder
-    public Author(User user, String penName) {
-        this.user = user;
+    public Author(String penName, User user) {
         this.penName = penName;
+        this.user = user;
     }
 }
