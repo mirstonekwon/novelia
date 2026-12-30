@@ -1,0 +1,6 @@
+package com.kys.novelia.entity;
+
+public enum Genre {
+    FANTASY, MODERN_FANTASY, MARTIAL_ARTS, ROMANCE, ROMANCE_FANTASY,
+    MYSTERY, LIGHT_NOVEL, ALTERNATIVE_HISTORY, SF, SPORTS
+}
