@@ -9,10 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/authors")
@@ -27,5 +24,10 @@ public class AuthorController {
         @Valid @RequestBody AuthorRegisterReqDTO request) {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(authorService.register(userId, request));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<AuthorResDTO> getMyAuthor(@AuthenticationPrincipal Long userId) {
+        return ResponseEntity.ok(authorService.getMyAuthor(userId));
     }
 }
