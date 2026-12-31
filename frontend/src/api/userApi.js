@@ -29,7 +29,7 @@ export async function login(form) {
 // 내 정보: 저장해 둔 토큰을 헤더에 붙여서 요청
 export async function getMe() {
   const token = localStorage.getItem('accessToken')
-  const res = await fetch('/api/users/test', {
+  const res = await fetch('/api/users/me', {
     headers: { Authorization: `Bearer ${token}` },
   })
   if (!res.ok) {
