@@ -40,4 +40,12 @@ public class AuthorService {
 
         return AuthorResDTO.from(authorRepository.save(author));
     }
+
+    @Transactional
+    public AuthorResDTO getMyAuthor(Long userId) {
+
+        Author author = authorRepository.findByUserId(userId)
+            .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, "작가로 등록되어 있지 않습니다."));
+        return AuthorResDTO.from(author);
+    }
 }
