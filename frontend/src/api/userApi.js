@@ -21,7 +21,7 @@ export async function login(form) {
   })
   if (!res.ok) {
     const error = await res.json()
-    throw new Error(res.message)
+    throw new Error(error.message)
   }
     return res.json()
 }
