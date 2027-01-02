@@ -32,7 +32,7 @@ public class UserController {
         return ResponseEntity.ok(token);
     }
 
-    @GetMapping("/test")
+    @GetMapping("/me")
     public HttpEntity<Long> test(@AuthenticationPrincipal Long userId) {
         return ResponseEntity.ok(userId);
     }
